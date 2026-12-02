@@ -70,7 +70,7 @@
                     ['Lembur', $payroll->total_lembur],
                     ['Ritase Coal', $payroll->total_ritase_coal],
                     ['Ritase Topsoil', $payroll->total_ritase_topsoil],
-                    ['Tunjangan BBL & UJK', $payroll->total_tunjangan],
+                    ['Tunjangan BUL & UJK', $payroll->total_tunjangan],
                 ] as [$label, $nilai])
                     <div class="money-row">
                         <span>{{ $loop->iteration }}.</span>

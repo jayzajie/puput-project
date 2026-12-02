@@ -13,7 +13,7 @@
         ['Lembur', 'Akumulasi jam lembur terverifikasi', $payroll->total_lembur],
         ['Ritase Coal', 'Insentif ritase angkutan batubara', $payroll->total_ritase_coal],
         ['Ritase Topsoil', 'Insentif ritase angkutan topsoil (BCM)', $payroll->total_ritase_topsoil],
-        ['Tunjangan', 'Tunjangan operasional lapangan (BBL & UJK)', $payroll->total_tunjangan],
+        ['Tunjangan', 'Tunjangan operasional lapangan (BUL & UJK)', $payroll->total_tunjangan],
     ];
 @endphp
 

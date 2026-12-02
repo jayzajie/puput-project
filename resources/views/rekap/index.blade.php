@@ -54,7 +54,7 @@
             <label>x2<input name="x2" type="number" step=".5" min="0" value="0"></label>
             <label>x3<input name="x3" type="number" step=".5" min="0" value="0"></label>
             <label>x4<input name="x4" type="number" step=".5" min="0" value="0"></label>
-            <label>BBL<input name="bbl" type="number" min="0" value="0"></label>
+            <label>BUL<input name="bbl" type="number" min="0" value="0"></label>
             <label>UJK<input name="ujk" type="number" min="0" value="0"></label>
             <label>Keterangan<input name="keterangan"></label>
             <button class="button primary">Simpan Rekap</button>
@@ -74,7 +74,7 @@
                     <th>x2</th>
                     <th>x3</th>
                     <th>x4</th>
-                    <th>BBL</th>
+                    <th>BUL</th>
                     <th>UJK</th>
                     <th>Aksi</th>
                 </tr>

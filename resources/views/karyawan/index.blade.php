@@ -63,6 +63,7 @@
                                         <option value="1" @selected($item->aktif)>Aktif</option>
                                         <option value="0" @selected(!$item->aktif)>Nonaktif</option>
                                     </select>
+                                    <input name="password" type="password" minlength="6" placeholder="Password baru (opsional)">
                                     <button class="button primary">Simpan</button>
                                 </form>
                             </details>
@@ -103,10 +104,8 @@
                 <input
                     type="text"
                     name="nik"
-                    inputmode="numeric"
-                    pattern="[0-9]{16}"
-                    maxlength="16"
-                    oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                    maxlength="30"
+                    placeholder="Contoh: GJP003008"
                     required>
             </label>
             <label>Nama<input name="nama" required></label>

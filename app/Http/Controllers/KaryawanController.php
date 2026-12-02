@@ -34,10 +34,25 @@ final class KaryawanController extends Controller
 
     public function ubah(Request $request, Karyawan $karyawan): RedirectResponse
     {
-        $data = $request->validate($this->aturan($karyawan));
-        DB::transaction(function () use ($data, $karyawan): void {
+        $data = $request->validate($this->aturan($karyawan) + ['password' => ['nullable', 'string', 'min:6']]);
+        $password = $data['password'] ?? null;
+        unset($data['password']);
+
+        DB::transaction(function () use ($data, $karyawan, $password): void {
             $karyawan->update($data);
-            $karyawan->pengguna?->update(['name' => $karyawan->nama, 'email' => $karyawan->email, 'status' => $karyawan->aktif ? 'aktif' : 'nonaktif']);
+            $akun = ['name' => $karyawan->nama, 'email' => $karyawan->email, 'status' => $karyawan->aktif ? 'aktif' : 'nonaktif'];
+            if ($karyawan->pengguna) {
+                if (filled($password)) {
+                    $akun['password'] = $password;
+                }
+                $karyawan->pengguna->update($akun);
+            } else {
+                Pengguna::create($akun + [
+                    'karyawan_id' => $karyawan->id,
+                    'peran_id' => Peran::where('nama', 'karyawan')->value('id'),
+                    'password' => filled($password) ? $password : 'password',
+                ]);
+            }
         });
         return back()->with('sukses', 'Data karyawan diperbarui.');
     }
